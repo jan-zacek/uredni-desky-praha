@@ -133,7 +133,7 @@ def enrich_notice_details(source: SourceConfig, notices: list[Notice]) -> list[N
         timeout=source.timeout_seconds,
         verify=source.ssl_verify,
         follow_redirects=True,
-        headers={"User-Agent": "edesk-monitor/0.1 (+https://github.com/janzacekTNTG/uredni-desky-praha)"},
+        headers={"User-Agent": "edesk-monitor/0.1 (+https://github.com/jan-zacek/uredni-desky-praha)"},
     ) as client:
         for notice in notices:
             if not notice.notice_url:
@@ -161,7 +161,7 @@ def fetch_json(source: SourceConfig) -> dict:
         timeout=source.timeout_seconds,
         verify=source.ssl_verify,
         follow_redirects=True,
-        headers={"User-Agent": "edesk-monitor/0.1 (+https://github.com/janzacekTNTG/uredni-desky-praha)"},
+        headers={"User-Agent": "edesk-monitor/0.1 (+https://github.com/jan-zacek/uredni-desky-praha)"},
     ) as client:
         response = client.get(url)
         response.raise_for_status()
@@ -174,7 +174,7 @@ def fetch_text(source: SourceConfig) -> str:
         timeout=source.timeout_seconds,
         verify=source.ssl_verify,
         follow_redirects=True,
-        headers={"User-Agent": "edesk-monitor/0.1 (+https://github.com/janzacekTNTG/uredni-desky-praha)"},
+        headers={"User-Agent": "edesk-monitor/0.1 (+https://github.com/jan-zacek/uredni-desky-praha)"},
     ) as client:
         response = client.get(url)
         response.raise_for_status()
