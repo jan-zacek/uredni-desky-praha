@@ -1,3 +1,42 @@
+# Úřední desky – Prague official notice boards monitor
+
+**English summary** · [Česká dokumentace níže](#úřední-desky-1)
+
+Open-source collector and monitor for Prague's official notice boards (*úřední desky*).
+Every Czech municipal authority must publish decisions, property transactions and public
+notices on its board. In Prague, that means 57 districts plus City Hall, each with its own
+board and format, and notices usually disappear after 15–30 days. This project brings
+them into one searchable, deduplicated history and flags the notices that matter most for
+public oversight: sales, swaps and leases of municipal land and buildings.
+
+**What it does**
+
+- Collects from 26 boards using four adapters: the Czech national open-data standard for
+  notice boards (OFN JSON-LD), RSS, and HTML scrapers for authorities without open data.
+- Deduplicates notices, tracks changes and keeps a full history (SQLite read model).
+- Scores notices with configurable priority rules (`config/priority_rules.yaml`) and sends
+  email alerts for property-related decisions.
+- Includes a reference archive of 49,419 historical notices (`data/legacy/`).
+
+**Status:** in production since June 2026 (v1.0.0), running on a small VPS via cron.
+46 automated tests. Documentation is currently in Czech; English docs are planned.
+
+**Quick start**
+
+```bash
+python -m venv .venv
+.venv/bin/pip install -e ".[dev]"
+.venv/bin/python -m pytest
+.venv/bin/python -m edesk.collect --config config/sources.yaml --dry-run
+```
+
+**Roadmap:** cover all 57 Prague districts, extract text from PDF attachments, and publish
+a public search interface and open data export.
+
+License: [MIT](LICENSE)
+
+---
+
 # Úřední desky
 
 Lokální analytický projekt pro sběr, deduplikaci a monitoring pražských úředních desek.
