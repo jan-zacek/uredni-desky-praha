@@ -1,0 +1,6 @@
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+TZ=Europe/Prague
+MAILTO=""
+
+20 5,12,19 * * * edesk /bin/bash /opt/uredni-desky/deploy/hetzner/edesk-job.sh >> /var/log/edesk/cron.log 2>&1

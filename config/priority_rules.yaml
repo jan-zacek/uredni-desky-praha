@@ -1,0 +1,41 @@
+version: 1
+
+attachment_retention:
+  default: retention_90d
+  alert: permanent
+  priority: permanent
+
+alert_rules:
+  transaction_terms:
+    - prodej
+    - směna
+    - pronáj
+    - pacht
+    - výpůjčka
+    - převod
+    - záměr
+    - majetkoprávní
+  real_estate_terms:
+    - pozemek
+    - parc. č.
+    - k. ú.
+    - nemovitost
+    - byt
+    - nebytový prostor
+    - budova
+    - stavba
+    - jednotka
+  urgent_transaction_terms:
+    - prodej
+    - směna
+
+priority_sources:
+  - hmp
+  - p4
+
+priority_terms:
+  - pozemek
+  - majetek
+  - nemovitost
+  - směna
+  - prodej

@@ -1,0 +1,27 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+outputs/
+attachments/
+edesk.sqlite
+site/
+logs/
+*.log
+tools/
+.env
+.env.*
+!.env.example
+
+# Local runtime data and VPS collector output are not stored in git.
+data/runs/*
+!data/runs/.gitkeep
+data/deltas/*
+!data/deltas/.gitkeep
+data/state/*
+!data/state/.gitkeep
+collector/

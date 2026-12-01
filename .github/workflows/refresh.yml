@@ -1,0 +1,44 @@
+name: Validate official boards collector
+
+on:
+  # Produkcni aktualizace bezi na Hetzner VPS.
+  # Tento workflow zustava jen jako manualni dry-run fallback.
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Compatibility input; workflow never writes runtime data"
+        required: false
+        default: "true"
+
+concurrency:
+  group: edesk-validate
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    env:
+      TZ: Europe/Prague
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install package
+        run: python -m pip install -e ".[dev]"
+
+      - name: Validate configuration
+        run: python -m edesk.collect --config config/sources.yaml --dry-run
+
+      - name: Run tests
+        run: python -m pytest
+
+      - name: Explain production runtime
+        run: |
+          echo "Production collection runs on Hetzner VPS."
+          echo "This workflow does not collect, notify, commit, or push runtime data."

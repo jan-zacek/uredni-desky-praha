@@ -1,0 +1,232 @@
+version: 1
+
+defaults:
+  encoding: utf-8
+  timezone: Europe/Prague
+  timeout_seconds: 30
+  ssl_verify: true
+  min_expected_notices: 1
+  attachment_mode: priority
+
+sources:
+  - source_id: hmp
+    name: Hl. m. Praha
+    enabled: true
+    config_status: active
+    adapter: ofn_jsonld
+    landing_url: "https://praha.eu/web/praha/uredni-deska"
+    data_url: "https://eud.praha.eu/pub/opendata/6000004/4"
+    min_expected_notices: 10
+    notes: "Alternativa uváděná dříve: https://eud-vis.praha.eu/pub/opendata/6000004/4"
+
+  - source_id: mo-onnm
+    name: MO ONNM - aktuální nabídka nemovitého majetku
+    enabled: true
+    config_status: active
+    adapter: onnm_html
+    landing_url: "https://onnm.mo.gov.cz/nemovity-majetek/aktualni-nabidka"
+    data_url: "https://onnm.mo.gov.cz/nemovity-majetek/aktualni-nabidka"
+    min_expected_notices: 0
+    attachment_mode: all
+    notes: "Aktuální nabídka může legitimně obsahovat nula položek; detailní stránky obsahují PDF přílohy."
+
+  - source_id: p1
+    name: Praha 1
+    enabled: true
+    config_status: active
+    adapter: ofn_jsonld
+    landing_url: "https://www.praha1.cz/ud/eDeskaAktualni.jsp"
+    data_url: "https://www.praha1.cz/ud/opendata"
+
+  - source_id: p2
+    name: Praha 2
+    enabled: true
+    config_status: active
+    adapter: ofn_jsonld
+    landing_url: "https://edeska.praha2.cz/eDeska/index.html"
+    data_url: "https://edeska.praha2.cz/eDeska/opendata"
+    ssl_verify: false
+    notes: "Endpoint je dostupný, ale na VPS selhává ověření certifikačního řetězce."
+
+  - source_id: p3
+    name: Praha 3
+    enabled: true
+    config_status: active
+    adapter: ofn_jsonld
+    landing_url: "https://www.praha3.cz/eDeska/eDeskaAktualni.jsp"
+    data_url: "https://www.praha3.cz/eDeska/opendata"
+    notes: "RSS fallback: https://www.praha3.cz/eDeska/rss.jsp"
+
+  - source_id: p4
+    name: Praha 4
+    enabled: true
+    config_status: active
+    adapter: ofn_jsonld
+    landing_url: "https://cztedeskaext.praha4.cz/eDeska/"
+    data_url: "https://cztedeskaext.praha4.cz/eDeska/opendata"
+    ssl_verify: false
+    attachment_mode: all
+    notes: "Endpoint vrací certifikační řetězec, který v lokálním Python/certifi ověření selhává."
+
+  - source_id: p5
+    name: Praha 5
+    enabled: true
+    config_status: active
+    adapter: ofn_jsonld
+    landing_url: "https://www.praha5.cz/uredni-deska-umc-praha-5/"
+    data_url: "https://eud.praha5.cz/pub/opendata/13000002/MC05AWO0A02N"
+
+  - source_id: p6
+    name: Praha 6
+    enabled: true
+    config_status: experimental
+    adapter: html
+    landing_url: "https://www.praha6.cz/uredni-deska/uredni-deska-rozcestnik.html"
+    data_url: null
+
+  - source_id: p7
+    name: Praha 7
+    enabled: true
+    config_status: experimental
+    adapter: html
+    landing_url: "https://www.praha7.cz/uredni-deska/"
+    data_url: null
+
+  - source_id: p8
+    name: Praha 8
+    enabled: true
+    config_status: experimental
+    adapter: html
+    landing_url: "https://www.praha8.cz/deska"
+    data_url: null
+
+  - source_id: p9
+    name: Praha 9
+    enabled: true
+    config_status: active
+    adapter: ofn_jsonld
+    landing_url: "https://www.praha9.cz/urad-a-samosprava/uredni-deska"
+    data_url: "https://www.praha9.cz/eDeska/opendata"
+
+  - source_id: p10
+    name: Praha 10
+    enabled: true
+    config_status: active
+    adapter: ofn_jsonld
+    landing_url: "https://edeska.praha10.cz/"
+    data_url: "https://edeska.praha10.cz/opendata"
+
+  - source_id: p11
+    name: Praha 11
+    enabled: true
+    config_status: active
+    adapter: ofn_jsonld
+    landing_url: "https://www.praha11.cz/cs/uredni-deska.html"
+    data_url: "https://www.praha11.cz/c80d495fc598e689132ba10d5835165e"
+
+  - source_id: p12
+    name: Praha 12
+    enabled: true
+    config_status: active
+    adapter: ofn_jsonld
+    landing_url: "https://www.praha12.cz/uredni-deska/2"
+    data_url: "https://www.praha12.cz/opendata-uredni-deska"
+
+  - source_id: p13
+    name: Praha 13
+    enabled: true
+    config_status: experimental
+    adapter: html
+    landing_url: "https://www.praha13.cz/urad-mestske-casti/uredni-deska/"
+    data_url: null
+
+  - source_id: p14
+    name: Praha 14
+    enabled: true
+    config_status: active
+    adapter: ofn_jsonld
+    landing_url: "https://edeska.praha14.cz/eDeska/eDeskaAktualni.jsp"
+    data_url: "https://edeska.praha14.cz/eDeska/opendata"
+
+  - source_id: p15
+    name: Praha 15
+    enabled: true
+    config_status: active
+    adapter: ofn_jsonld
+    landing_url: "https://www.praha15.cz/vismo/zobraz_dok.asp?ud=2&p1=18582"
+    data_url: "https://www.praha15.cz/opendata-uredni-deska"
+
+  - source_id: p16
+    name: Praha 16
+    enabled: false
+    config_status: broken
+    adapter: html
+    landing_url: "https://www.praha16.eu/appo/urd/45160"
+    data_url: null
+    disabled_reason: "Původní URL vrací 404, nutné ověřit aktuální zdroj."
+
+  - source_id: p17
+    name: Praha 17
+    enabled: true
+    config_status: active
+    adapter: ofn_jsonld
+    landing_url: "https://edeska.repy.cz/opendata"
+    data_url: "https://edeska.repy.cz/opendata"
+
+  - source_id: p18
+    name: Praha 18
+    enabled: true
+    config_status: active
+    adapter: ofn_jsonld
+    landing_url: "https://www.letnany.cz/opendata-uredni-deska"
+    data_url: "https://www.letnany.cz/opendata-uredni-deska"
+
+  - source_id: p19
+    name: Praha 19
+    enabled: true
+    config_status: experimental
+    adapter: html
+    landing_url: "https://praha19.cz/urad/uredni-deska/"
+    data_url: null
+
+  - source_id: p20
+    name: Praha 20
+    enabled: true
+    config_status: experimental
+    adapter: html
+    landing_url: "https://www.pocernice.cz/eDeska/eDeskaAktualni.jsp"
+    data_url: null
+
+  - source_id: p21
+    name: Praha 21
+    enabled: true
+    config_status: experimental
+    adapter: html
+    landing_url: "https://edeska.praha21.cz/eDeska/eDeskaAktualni.jsp"
+    data_url: null
+
+  - source_id: p22
+    name: Praha 22
+    enabled: true
+    config_status: experimental
+    adapter: html
+    landing_url: "https://www.praha22.cz/uredni-deska/"
+    data_url: null
+
+  - source_id: dolni-pocernice
+    name: Praha - Dolní Počernice
+    enabled: true
+    config_status: experimental
+    adapter: rss
+    landing_url: "https://d_pocernice.imunis.cz/edeska/feed/rss"
+    data_url: "https://d_pocernice.imunis.cz/edeska/feed/rss"
+    ssl_verify: false
+    notes: "Endpoint má certifikátový problém; ponecháno explicitně v konfiguraci."
+
+  - source_id: kunratice
+    name: Praha - Kunratice
+    enabled: true
+    config_status: experimental
+    adapter: html
+    landing_url: "https://housing.espis.mepnet.cz/eDeskaKunratice/"
+    data_url: null
