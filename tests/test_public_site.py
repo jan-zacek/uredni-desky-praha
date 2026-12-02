@@ -89,7 +89,6 @@ def test_build_public_site_writes_page_and_data(tmp_path):
     assert summary["property_notices"] == 1
     assert summary["sources_ok"] == 1
     assert (out / "index.html").read_text(encoding="utf-8").startswith("<!doctype html>")
-    assert (out / ".nojekyll").exists()
 
     payload = json.loads((out / "notices.json").read_text(encoding="utf-8"))
     assert payload["generated_at"] == "2026-12-02T09:00:00+01:00"

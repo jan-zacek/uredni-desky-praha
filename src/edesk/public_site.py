@@ -79,7 +79,6 @@ def build_public_site(
     )
     _write_csv(out / "notices.csv", notices, {source["id"]: source["name"] for source in payload["sources"]})
     (out / "index.html").write_text(render_index_html(), encoding="utf-8")
-    (out / ".nojekyll").write_text("", encoding="utf-8")
 
     return {
         "output_dir": str(out),
