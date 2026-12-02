@@ -75,8 +75,20 @@ nebo konfigurace): stáhne aktuální stav desek, spustí `edesk.public_site` a 
 nasadí na GitHub Pages. Do gitu nic necommituje a produkční collector na VPS neovlivňuje.
 Pokud se nepodaří načíst žádný záznam, nasazení se přeskočí a zůstane poslední funkční verze.
 
-Jednorázové zapnutí v repozitáři: *Settings → Pages → Build and deployment → Source:
-GitHub Actions*.
+### Jak GitHub Pages zapnout (jednorázově)
+
+1. V repozitáři na GitHubu otevři **Settings → Pages**.
+2. V části **Build and deployment** nastav **Source** na **GitHub Actions** (nic dalšího
+   se nevyplňuje, branch ani složka se nevybírá).
+3. Otevři **Actions → Publish public site (GitHub Pages) → Run workflow** a spusť ho
+   na větvi `main`. Další běhy už pojedou samy podle rozvrhu.
+4. Po dokončení (cca 3 minuty) je stránka na `https://<uživatel>.github.io/uredni-desky-praha/`;
+   adresu ukazuje i **Settings → Pages**.
+
+Pozor: ze serverů GitHubu (mimo ČR) některé úřady neodpovídají – při testu Hl. m. Praha,
+Praha 5, Praha 12 a Praha 15 (timeout / odmítnuté spojení), pravděpodobně blokují
+zahraniční nebo cloudové IP adresy. Stránka je pak uvede jako „zatím nenačteno“.
+Úplná data by šlo dodávat z produkčního VPS collectoru v ČR.
 
 Lokální náhled:
 
