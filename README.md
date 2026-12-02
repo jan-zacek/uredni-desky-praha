@@ -25,7 +25,7 @@ public oversight: sales, swaps and leases of municipal land and buildings.
   three times a day.
 
 **Status:** in production since June 2026 (v1.0.0), running on a small VPS via cron.
-49 automated tests. Documentation is currently in Czech; English docs are planned.
+52 automated tests. Documentation is currently in Czech; English docs are planned.
 
 **Quick start**
 
@@ -85,10 +85,11 @@ Pokud se nepodaří načíst žádný záznam, nasazení se přeskočí a zůsta
 4. Po dokončení (cca 3 minuty) je stránka na `https://<uživatel>.github.io/uredni-desky-praha/`;
    adresu ukazuje i **Settings → Pages**.
 
-Pozor: ze serverů GitHubu (mimo ČR) některé úřady neodpovídají – při testu Hl. m. Praha,
-Praha 5, Praha 12 a Praha 15 (timeout / odmítnuté spojení), pravděpodobně blokují
-zahraniční nebo cloudové IP adresy. Stránka je pak uvede jako „zatím nenačteno“.
-Úplná data by šlo dodávat z produkčního VPS collectoru v ČR.
+Pozor: ze serverů GitHubu (mimo ČR) některé úřady neodpovídají. Při testech trvale
+selhávaly Praha 5, Praha 12 a Praha 15 (timeout / nepřeložená adresa) – pravděpodobně
+blokují zahraniční nebo cloudové IP adresy. Hl. m. Praha vypadávala jen občas; na to
+pomáhá opakování požadavku (sběr zkouší každý zdroj až 3×). Nedostupné úřady stránka
+uvede jako „zatím nenačteno“. Úplná data by šlo dodávat z produkčního VPS collectoru v ČR.
 
 Lokální náhled:
 
