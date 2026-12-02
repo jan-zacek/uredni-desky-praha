@@ -25,3 +25,5 @@ data/deltas/*
 data/state/*
 !data/state/.gitkeep
 collector/
+public/
+build/

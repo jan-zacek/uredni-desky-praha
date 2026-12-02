@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import time
 from dataclasses import replace
 from datetime import UTC, datetime
 from pathlib import Path
@@ -139,8 +140,7 @@ def enrich_notice_details(source: SourceConfig, notices: list[Notice]) -> list[N
             if not notice.notice_url:
                 enriched.append(notice)
                 continue
-            response = client.get(notice.notice_url)
-            response.raise_for_status()
+            response = get_with_retry(client, notice.notice_url)
             document_urls = extract_document_urls(notice.notice_url, response.text)
             if document_urls:
                 enriched.append(
@@ -155,6 +155,30 @@ def enrich_notice_details(source: SourceConfig, notices: list[Notice]) -> list[N
     return enriched
 
 
+# Pauzy mezi pokusy v sekundách: 3 pokusy celkem.
+RETRY_DELAYS_SECONDS = (2, 5)
+RETRYABLE_STATUS_CODES = {429, 500, 502, 503, 504}
+
+
+def get_with_retry(client: httpx.Client, url: str) -> httpx.Response:
+    """GET s opakováním při výpadku sítě, timeoutu nebo dočasné chybě serveru (429/5xx).
+
+    Chyby jako 404 se neopakují - další pokus by dopadl stejně.
+    """
+    for delay in (*RETRY_DELAYS_SECONDS, None):
+        try:
+            response = client.get(url)
+        except httpx.TransportError:
+            if delay is None:
+                raise
+        else:
+            if response.status_code not in RETRYABLE_STATUS_CODES or delay is None:
+                response.raise_for_status()
+                return response
+        time.sleep(delay)
+    raise AssertionError("unreachable")
+
+
 def fetch_json(source: SourceConfig) -> dict:
     url = source.data_url or source.landing_url
     with httpx.Client(
@@ -163,8 +187,7 @@ def fetch_json(source: SourceConfig) -> dict:
         follow_redirects=True,
         headers={"User-Agent": "edesk-monitor/0.1 (+https://github.com/jan-zacek/uredni-desky-praha)"},
     ) as client:
-        response = client.get(url)
-        response.raise_for_status()
+        response = get_with_retry(client, url)
         return response.json()
 
 
@@ -176,8 +199,7 @@ def fetch_text(source: SourceConfig) -> str:
         follow_redirects=True,
         headers={"User-Agent": "edesk-monitor/0.1 (+https://github.com/jan-zacek/uredni-desky-praha)"},
     ) as client:
-        response = client.get(url)
-        response.raise_for_status()
+        response = get_with_retry(client, url)
         if source.encoding:
             response.encoding = source.encoding
         return response.text

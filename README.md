@@ -1,5 +1,8 @@
 # Úřední desky – Prague official notice boards monitor
 
+**🔎 Prohlížet úřední desky Prahy online: [jan-zacek.github.io/uredni-desky-praha](https://jan-zacek.github.io/uredni-desky-praha/)**
+– vyhledávání v aktuálních oznámeních všech sledovaných desek na jednom místě, bez instalace.
+
 **English summary** · [Česká dokumentace níže](#úřední-desky-1)
 
 Open-source collector and monitor for Prague's official notice boards (*úřední desky*).
@@ -17,9 +20,12 @@ public oversight: sales, swaps and leases of municipal land and buildings.
 - Scores notices with configurable priority rules (`config/priority_rules.yaml`) and sends
   email alerts for property-related decisions.
 - Includes a reference archive of 49,419 historical notices (`data/legacy/`).
+- Publishes a simple public search page on
+  [GitHub Pages](https://jan-zacek.github.io/uredni-desky-praha/), rebuilt from live data
+  three times a day.
 
 **Status:** in production since June 2026 (v1.0.0), running on a small VPS via cron.
-46 automated tests. Documentation is currently in Czech; English docs are planned.
+52 automated tests. Documentation is currently in Czech; English docs are planned.
 
 **Quick start**
 
@@ -55,6 +61,43 @@ Architektura vychází z návrhu [PLAN_desky_v7.md](PLAN_desky_v7.md):
 - Lokální SQLite je odvozený read model pro analýzu a report.
 - Přílohy se archivují lokálně mimo git.
 - Zdroje jsou řízené přes `config/sources.yaml`.
+
+## Veřejná stránka (GitHub Pages)
+
+Pro běžné uživatele je na adrese
+**[jan-zacek.github.io/uredni-desky-praha](https://jan-zacek.github.io/uredni-desky-praha/)**
+jednoduchá stránka s vyhledáváním v aktuálně vyvěšených oznámeních: filtr podle úřadu,
+přepínač „jen nakládání s majetkem“ (prodej, pronájem, směna…) a odkazy na originály
+a přílohy. Data jsou ke stažení i jako CSV a JSON.
+
+Stránku sestavuje workflow `.github/workflows/pages.yml` třikrát denně (a po změně kódu
+nebo konfigurace): stáhne aktuální stav desek, spustí `edesk.public_site` a výsledek
+nasadí na GitHub Pages. Do gitu nic necommituje a produkční collector na VPS neovlivňuje.
+Pokud se nepodaří načíst žádný záznam, nasazení se přeskočí a zůstane poslední funkční verze.
+
+### Jak GitHub Pages zapnout (jednorázově)
+
+1. V repozitáři na GitHubu otevři **Settings → Pages**.
+2. V části **Build and deployment** nastav **Source** na **GitHub Actions** (nic dalšího
+   se nevyplňuje, branch ani složka se nevybírá).
+3. Otevři **Actions → Publish public site (GitHub Pages) → Run workflow** a spusť ho
+   na větvi `main`. Další běhy už pojedou samy podle rozvrhu.
+4. Po dokončení (cca 3 minuty) je stránka na `https://<uživatel>.github.io/uredni-desky-praha/`;
+   adresu ukazuje i **Settings → Pages**.
+
+Pozor: ze serverů GitHubu (mimo ČR) některé úřady neodpovídají. Při testech trvale
+selhávaly Praha 5, Praha 12 a Praha 15 (timeout / nepřeložená adresa) – pravděpodobně
+blokují zahraniční nebo cloudové IP adresy. Hl. m. Praha vypadávala jen občas; na to
+pomáhá opakování požadavku (sběr zkouší každý zdroj až 3×). Nedostupné úřady stránka
+uvede jako „zatím nenačteno“. Úplná data by šlo dodávat z produkčního VPS collectoru v ČR.
+
+Lokální náhled:
+
+```powershell
+.\.venv\Scripts\python -m edesk.collect --config config/sources.yaml --output build/notices.jsonl --run-log build/run.json
+.\.venv\Scripts\python -m edesk.public_site --input build/notices.jsonl --run-log build/run.json --output-dir public
+.\.venv\Scripts\python -m http.server --directory public 8000
+```
 
 ## Rychlý start
 
